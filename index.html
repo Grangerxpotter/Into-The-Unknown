@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Into The Unknown - Image Processing</title>
+    <meta name="description" content="An interactive web platform for image processing research.">
+    <!-- Google Fonts for Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="top-bar">
+            <h1>Into The <span>Unknown</span></h1>
+            <p class="subtitle">Advanced Image Processing Research Platform</p>
+        </header>
+
+        <div class="main-workspace">
+            <!-- Sidebar for Controls -->
+            <aside class="sidebar">
+                <div class="upload-section">
+                    <label for="imageUpload" class="upload-btn">
+                        <span>Upload Image</span>
+                        <input type="file" id="imageUpload" accept="image/*">
+                    </label>
+                    <button class="action-btn" id="resetBtn" disabled>Reset Image</button>
+                    <button class="action-btn download-btn" id="downloadBtn" disabled>Download Processed</button>
+                </div>
+
+                <div class="processing-controls" id="controlsPanel">
+                    <h3>Filters & Algorithms</h3>
+                    <div class="button-grid">
+                        <button class="filter-btn" data-filter="grayscale" disabled>Grayscale</button>
+                        <button class="filter-btn" data-filter="invert" disabled>Invert</button>
+                        <button class="filter-btn" data-filter="sepia" disabled>Sepia</button>
+                        <button class="filter-btn" data-filter="brightness" disabled>Brightness (+)</button>
+                        <button class="filter-btn" data-filter="contrast" disabled>Contrast (+)</button>
+                        <button class="filter-btn" data-filter="threshold" disabled>Threshold</button>
+                        <button class="filter-btn" data-filter="gaussianBlur" disabled>Gaussian Blur</button>
+                        <button class="filter-btn" data-filter="sharpen" disabled>Sharpen</button>
+                        <button class="filter-btn" data-filter="edgeDetection" disabled>Edge Detect</button>
+                        <button class="filter-btn" data-filter="emboss" disabled>Emboss</button>
+                        <button class="filter-btn" data-filter="pixelate" disabled>Pixelate</button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Canvas View -->
+            <main class="canvas-panel">
+                <div class="canvas-wrapper">
+                    <div class="canvas-container" id="canvasContainer">
+                        <span class="placeholder-text" id="placeholderText">Upload an image to start exploring.</span>
+                        <canvas id="sourceCanvas" style="display:none;"></canvas>
+                        <canvas id="displayCanvas"></canvas>
+                    </div>
+                </div>
+
+                <!-- Analytics/Data Panels below Canvas -->
+                <div class="analytics-panel">
+                    <div class="chart-container glass-panel">
+                        <h3>RGB Density Histogram</h3>
+                        <canvas id="histogramCanvas" width="400" height="150"></canvas>
+                    </div>
+                    <div class="pixel-inspector glass-panel">
+                        <h3>Pixel Inspector <span class="badge">Hover Image</span></h3>
+                        <div class="inspector-data">
+                            <div class="color-preview" id="colorPreview"></div>
+                            <div class="data-grid">
+                                <span class="label">X:</span> <span class="value" id="valX">-</span>
+                                <span class="label">Y:</span> <span class="value" id="valY">-</span>
+                                <span class="label">R:</span> <span class="value" id="valR">-</span>
+                                <span class="label">G:</span> <span class="value" id="valG">-</span>
+                                <span class="label">B:</span> <span class="value" id="valB">-</span>
+                                <span class="label">HEX:</span> <span class="value" id="valHex">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <script src="processing.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
